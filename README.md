@@ -1,8 +1,4 @@
-## 2a_Stop_and_Wait_Protocol
-~~~
-## Name : Ritesh DP
-## Reg.No. : 212225040339
-~~~
+# 2a_Stop_and_Wait_Protocol
 ## AIM 
 To write a python program to perform stop and wait protocol
 ## ALGORITHM
@@ -13,54 +9,38 @@ To write a python program to perform stop and wait protocol
 5. If your frames reach the server it will send ACK signal to client
 6. Stop the Program
 ## PROGRAM
-## Client:
-~~~
-import socket
 
-c = socket.socket()
-c.connect(('localhost', 8000))
-c.settimeout(5)
-
-while True:
-    msg = input("Message: ")
-    c.send(msg.encode())
-
-    if msg == "exit":
-        break
-
-    try:
-        if c.recv(1024).decode() == "ACK":
-            print("ACK received")
-    except socket.timeout:
-        print("No ACK, retransmitting...")
-
-c.close()
-~~~
-## Server:
+### Client
+```python
+import socket 
+s=socket.socket() 
+s.connect(('localhost',9000)) 
+while True: 
+    print(s.recv(1024).decode()) 
+    s.send("Acknowledgement Recived".encode())
 ```
-import socket
+### Server
 
-s = socket.socket()
-s.bind(('localhost', 8000))
-s.listen(1)
-print("Server ready...")
-
-c, _ = s.accept()
-while True:
-    msg = c.recv(1024).decode()
-    if not msg:
+```python
+import socket 
+s=socket.socket() 
+s.bind(('localhost',9000)) 
+s.listen(5) 
+c,addr=s.accept() 
+while True: 
+    i=input("Enter a data: ") 
+    c.send(i.encode()) 
+    ack=c.recv(1024).decode() 
+    if ack: 
+        print(ack) 
+        continue 
+    else: 
+        c.close() 
         break
-    print("Received:", msg)
-    c.send(b"ACK")
-    if msg == "exit":
-        break
-
-c.close()
-s.close()
 ```
-
 ## OUTPUT
-<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/375ab40b-223b-49a9-aabb-97e2b4ff8de2" />
+
+<img width="1917" height="1022" alt="2 a" src="https://github.com/user-attachments/assets/1ef01493-ef55-40ab-8989-41d6460120ee" />
 
 ## RESULT
 Thus, python program to perform stop and wait protocol was successfully executed.
