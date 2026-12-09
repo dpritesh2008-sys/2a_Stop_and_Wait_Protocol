@@ -1,6 +1,6 @@
 # 2a_Stop_and_Wait_Protocol
 ## Name : Ritesh DP
-# Reg. No. : 212225040339
+## Reg. No. : 212225040339
 ## AIM 
 To write a python program to perform stop and wait protocol
 ## ALGORITHM
